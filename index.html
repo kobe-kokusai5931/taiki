@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">待機報告</title>
+  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" href="">
+  <link id="favicon" rel="icon" type="image/png" sizes="192x192" href="">
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 40px 20px; background: #f8fafc; color: #1e293b; margin: 0; }
+    .card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); max-width: 360px; margin: 0 auto; }
+    img { width: 96px; height: 96px; border-radius: 20px; margin-bottom: 12px; object-fit: cover; }
+    .btn { display: inline-block; margin-top: 16px; padding: 14px 28px; background: #1b365d; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 16px; }
+    .note { margin-top: 20px; font-size: 13px; color: #475569; text-align: left; background: #fef3c7; padding: 12px; border-radius: 8px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img id="icon-img" src="" alt="アイコン">
+    <h2 id="heading">待機報告</h2>
+    <p style="font-size:14px; color:#64748b;">下のボタンを押して報告画面を開きます。</p>
+    <a id="form-link" class="btn" href="#">フォームを開く</a>
+    <div class="note">
+      <strong>【初回登録の方へ】</strong><br>
+      スマホのブラウザメニューから<strong>「ホーム画面に追加」</strong>を押すと、上のアイコンがホーム画面に保存されます。
+    </div>
+  </div>
+
+  <script>
+    // 1. フォームURLと項目ID（組み込み済み）
+    const FORM_URL   = "https://docs.google.com/forms/d/e/1FAIpQLSfwhp0yOcYs9yQIUgvepsQ1lBaL16PazZYyqtphaRt3LVYnmA/viewform?usp=pp_url";
+    const ENTRY_CODE = "entry.1049675226";
+    const ENTRY_NAME = "entry.1524184766";
+    const ENTRY_TYPE = "entry.1909336458";
+
+    // 2. アイコン画像（GoogleドライブID・組み込み済み）
+    const ICON_START_ID = "1mtQydNrAr7n79n9nPKzTEhpoQe2aSFTK";
+    const ICON_END_ID   = "1_jExQu3ZaHAXMhlje4Te7-uSffGDl6Ei";
+
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code") || "";
+    const name = params.get("name") || "";
+    const type = params.get("type") || "start";
+
+    const isEnd     = (type === "end");
+    const titleText = isEnd ? "待機終了" : "待機開始";
+    const iconId    = isEnd ? ICON_END_ID : ICON_START_ID;
+    const iconUrl   = "https://drive.google.com/thumbnail?id=" + iconId + "&sz=w200";
+
+    document.title = titleText;
+    document.getElementById("apple-icon").href = iconUrl;
+    document.getElementById("favicon").href = iconUrl;
+    document.getElementById("icon-img").src = iconUrl;
+    document.getElementById("heading").innerHTML = (name ? name + " 様<br>" : "") + "【" + titleText + "】専用";
+
+    const targetUrl = FORM_URL
+      + "&" + ENTRY_CODE + "=" + encodeURIComponent(code)
+      + "&" + ENTRY_NAME + "=" + encodeURIComponent(name)
+      + "&" + ENTRY_TYPE + "=" + encodeURIComponent(titleText);
+    document.getElementById("form-link").href = targetUrl;
+  </script>
+</body>
+</html>
